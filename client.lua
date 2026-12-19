@@ -242,20 +242,18 @@ local function createVehZones(shopName, entity)
             end
         end)
     else
-        exports['ascend-target']:AddTargetEntity(entity, {
-            options = {
-                {
-                    type = 'client',
-                    event = 'ascend-vehicleshop:client:showVehOptions',
-                    icon = 'fas fa-car',
-                    label = Lang:t('general.vehinteraction'),
-                    canInteract = function()
-                        local closestShop = insideShop
-                        return closestShop and (Config.Shops[closestShop]['Job'] == 'none' or PlayerData.job.name == Config.Shops[closestShop]['Job'])
-                    end
-                },
-            },
-            distance = 3.0
+        exports.ox_target:addLocalEntity(entity, {
+            {
+                name = 'ascend-vehicleshop:vehicleOptions',
+                event = 'ascend-vehicleshop:client:showVehOptions',
+                icon = 'fas fa-car',
+                label = Lang:t('general.vehinteraction'),
+                distance = 3.0,
+                canInteract = function()
+                    local closestShop = insideShop
+                    return closestShop and (Config.Shops[closestShop]['Job'] == 'none' or PlayerData.job.name == Config.Shops[closestShop]['Job'])
+                end
+            }
         })
     end
 end
