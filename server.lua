@@ -315,6 +315,7 @@ RegisterNetEvent('ascend-vehicleshop:server:buyShowroomVehicle', function(vehicl
         TriggerClientEvent('ascend-vehicleshop:client:buyShowroomVehicle', src, vehicle, plate)
         pData.Functions.RemoveMoney('cash', vehiclePrice, 'vehicle-bought-in-showroom')
         TriggerEvent('ascend-vehicleshop:server:onVehiclePurchased', cid, vehicle, plate)
+        TriggerEvent('qb-vehicleshop:server:onVehiclePurchased', cid, vehicle, plate)
     elseif bank > tonumber(vehiclePrice) then
         MySQL.insert('INSERT INTO player_vehicles (license, citizenid, vehicle, hash, mods, plate, garage, state) VALUES (?, ?, ?, ?, ?, ?, ?, ?)', {
             pData.PlayerData.license,
@@ -330,6 +331,7 @@ RegisterNetEvent('ascend-vehicleshop:server:buyShowroomVehicle', function(vehicl
         TriggerClientEvent('ascend-vehicleshop:client:buyShowroomVehicle', src, vehicle, plate)
         pData.Functions.RemoveMoney('bank', vehiclePrice, 'vehicle-bought-in-showroom')
         TriggerEvent('ascend-vehicleshop:server:onVehiclePurchased', cid, vehicle, plate)
+        TriggerEvent('qb-vehicleshop:server:onVehiclePurchased', cid, vehicle, plate)
     else
         TriggerClientEvent('Ascend:Notify', src, Lang:t('error.notenoughmoney'), 'error')
     end
@@ -371,6 +373,7 @@ RegisterNetEvent('ascend-vehicleshop:server:financeVehicle', function(downPaymen
         TriggerClientEvent('ascend-vehicleshop:client:buyShowroomVehicle', src, vehicle, plate)
         pData.Functions.RemoveMoney('cash', downPayment, 'vehicle-bought-in-showroom')
         TriggerEvent('ascend-vehicleshop:server:onVehiclePurchased', cid, vehicle, plate)
+        TriggerEvent('qb-vehicleshop:server:onVehiclePurchased', cid, vehicle, plate)
     elseif bank >= downPayment then
         MySQL.insert('INSERT INTO player_vehicles (license, citizenid, vehicle, hash, mods, plate, garage, state, balance, paymentamount, paymentsleft, financetime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', {
             pData.PlayerData.license,
@@ -390,6 +393,7 @@ RegisterNetEvent('ascend-vehicleshop:server:financeVehicle', function(downPaymen
         TriggerClientEvent('ascend-vehicleshop:client:buyShowroomVehicle', src, vehicle, plate)
         pData.Functions.RemoveMoney('bank', downPayment, 'vehicle-bought-in-showroom')
         TriggerEvent('ascend-vehicleshop:server:onVehiclePurchased', cid, vehicle, plate)
+        TriggerEvent('qb-vehicleshop:server:onVehiclePurchased', cid, vehicle, plate)
     else
         TriggerClientEvent('Ascend:Notify', src, Lang:t('error.notenoughmoney'), 'error')
     end
@@ -432,6 +436,7 @@ RegisterNetEvent('ascend-vehicleshop:server:sellShowroomVehicle', function(data,
             exports['ascend-banking']:AddMoney(player.PlayerData.job.name, vehiclePrice, 'Vehicle sale')
             TriggerClientEvent('Ascend:Notify', target.PlayerData.source, Lang:t('success.purchased'), 'success')
             TriggerEvent('ascend-vehicleshop:server:onVehiclePurchased', cid, vehicle, plate)
+            TriggerEvent('qb-vehicleshop:server:onVehiclePurchased', cid, vehicle, plate)
         elseif bank >= tonumber(vehiclePrice) then
             MySQL.insert('INSERT INTO player_vehicles (license, citizenid, vehicle, hash, mods, plate, garage, state) VALUES (?, ?, ?, ?, ?, ?, ?, ?)', {
                 target.PlayerData.license,
@@ -450,6 +455,7 @@ RegisterNetEvent('ascend-vehicleshop:server:sellShowroomVehicle', function(data,
             TriggerClientEvent('Ascend:Notify', src, Lang:t('success.earned_commission', { amount = comma_value(commission) }), 'success')
             TriggerClientEvent('Ascend:Notify', target.PlayerData.source, Lang:t('success.purchased'), 'success')
             TriggerEvent('ascend-vehicleshop:server:onVehiclePurchased', cid, vehicle, plate)
+            TriggerEvent('qb-vehicleshop:server:onVehiclePurchased', cid, vehicle, plate)
         else
             TriggerClientEvent('Ascend:Notify', src, Lang:t('error.notenoughmoney'), 'error')
         end
@@ -506,6 +512,7 @@ RegisterNetEvent('ascend-vehicleshop:server:sellfinanceVehicle', function(downPa
             exports['ascend-banking']:AddMoney(player.PlayerData.job.name, vehiclePrice, 'Vehicle sale')
             TriggerClientEvent('Ascend:Notify', target.PlayerData.source, Lang:t('success.purchased'), 'success')
             TriggerEvent('ascend-vehicleshop:server:onVehiclePurchased', cid, vehicle, plate)
+            TriggerEvent('qb-vehicleshop:server:onVehiclePurchased', cid, vehicle, plate)
         elseif bank >= downPayment then
             MySQL.insert('INSERT INTO player_vehicles (license, citizenid, vehicle, hash, mods, plate, garage, state, balance, paymentamount, paymentsleft, financetime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', {
                 target.PlayerData.license,
@@ -528,6 +535,7 @@ RegisterNetEvent('ascend-vehicleshop:server:sellfinanceVehicle', function(downPa
             exports['ascend-banking']:AddMoney(player.PlayerData.job.name, vehiclePrice, 'Vehicle sale')
             TriggerClientEvent('Ascend:Notify', target.PlayerData.source, Lang:t('success.purchased'), 'success')
             TriggerEvent('ascend-vehicleshop:server:onVehiclePurchased', cid, vehicle, plate)
+            TriggerEvent('qb-vehicleshop:server:onVehiclePurchased', cid, vehicle, plate)
         else
             TriggerClientEvent('Ascend:Notify', src, Lang:t('error.notenoughmoney'), 'error')
         end

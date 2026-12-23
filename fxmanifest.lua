@@ -6,6 +6,7 @@ description 'Allows players to purchase vehicles and manage shops through a job'
 version '1.0.0'
 
 shared_script {
+    '@ascend-base/bridge/qb/names.lua', -- keep first
     'config.lua',
     '@ascend-base/shared/locale.lua',
     'locales/en.lua',
@@ -25,3 +26,5 @@ server_scripts {
     '@oxmysql/lib/MySQL.lua',
     'server.lua'
 }
+
+provide 'qb-vehicleshop'
